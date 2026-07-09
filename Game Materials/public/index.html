@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Proxy Network</title>
+    <style>
+        body { background: #111; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        input { padding: 10px; width: 300px; border-radius: 5px; border: none; font-size: 16px; }
+        button { padding: 10px 20px; border-radius: 5px; border: none; background: #00f2fe; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Proxy Gateway</h1>
+    <p>Type a website URL below to open it unblocked:</p>
+    
+    <!-- This sends your input directly to your Scramjet proxy engine -->
+    <form action="/search" method="GET">
+        <input type="text" name="q" placeholder="https://tiktok.com" value="https://tiktok.com" required>
+        <button type="submit">Go</button>
+    </form>
+</body>
+</html>
