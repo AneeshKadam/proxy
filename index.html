@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>VeryfunandEducationalMathWebsite</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Agdasima:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            h2 {
+                color:orangered;
+                font-family: "Agdasima", sans-serif;
+                font-size:x-large;
+                text-align: center;
+            }
+            h1 {
+                color:orangered;
+                font-family: "Agdasima", sans-serif;
+            }
+            .pic {
+                width:250px;
+            }
+            .pic2 {
+                width:185px;
+                margin-right: 20px;
+                margin-left:20px;
+            }
+            table {
+                margin-right: auto;
+                border-spacing: 20px;
+            }
+            /* This styles the lock screen */
+    #login-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #222; color: white;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      z-index: 9999;
+      font-family: sans-serif;
+    }
+    /* This completely hides your website content by default */
+    #main-site {
+      display: none; 
+      padding: 40px;
+      font-family: sans-serif;
+      background-color: white;
+    }
+    #error { color: red; display: none; margin-top: 15px; }
+    input { font-size: 20px; padding: 5px; text-align: center; width: 120px; }
+    button { font-size: 20px; padding: 5px 15px; margin-left: 10px; cursor: pointer; }
+        </style>
+    </head>
+    <body>
+        <div id="login-screen">
+    <h1>Enter 6-Digit Passcode</h1>
+    <form id="otp-form">
+      <input 
+        id="passcode"
+        type="text" 
+        inputmode="numeric" 
+        maxlength="6" 
+        pattern="\d{6}" 
+        placeholder="••••••"
+        required
+      />
+      <button type="submit">Enter</button>
+    </form>
+    <p id="error">Nice try sucker.</p>
+  </div>
+        <div id="main-site">
+        <h2>Open Seasame</h2>
+        <table>
+            <tr>
+                <td><a href="cheatsheet.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXOWLU44KmDFIFyT_i6a3QWX4XjuKKbX0KWw5e2_7mrA&s=10" width="199px"></a></td>
+                <td><a href="IXL I Math, Language arts, Science, Social Studies, and Spanish.html" width="199px"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPQzoqwHTxMWrNX-sAOfMSS4PPRCStjQE9Zpy_22Re8g&s=10" width="199px"></a></td>
+                <td><a href="apps.html"></a></td>
+                <td><a href="tiktok.html"></a></td>
+            </tr>
+            <tr>
+                <td><a href="tiktok.html"></a></td>
+            </tr>
+        </table>
+        </div>
+        <script>
+    const YDYJGITF = "741852";
+    const STORAGE_KEY = "siteUnlocked";
+
+    const errorText = document.getElementById('error');
+    const loginScreen = document.getElementById('login-screen');
+    const mainSite = document.getElementById('main-site');
+    const passcodeInput = document.getElementById('passcode');
+
+    function unlockSite() {
+      sessionStorage.setItem(STORAGE_KEY, 'true');
+      loginScreen.style.display = 'none';
+      mainSite.style.display = 'block';
+      errorText.style.display = 'none';
+    }
+
+    if (sessionStorage.getItem(STORAGE_KEY) === 'true') {
+      unlockSite();
+    } else {
+      mainSite.style.display = 'none';
+      loginScreen.style.display = 'flex';
+    }
+
+    document.getElementById('otp-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const userInput = passcodeInput.value;
+
+      if (userInput === YDYJGITF) {
+        unlockSite();
+      } else {
+        errorText.style.display = 'block';
+        passcodeInput.value = '';
+      }
+    });
+  </script>
+    </body>
+</html>
